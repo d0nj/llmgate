@@ -1,3 +1,14 @@
+## [1.6.1-dev.1](https://github.com/d0nj/llmgate/compare/v1.6.0...v1.6.1-dev.1) (2026-12-06)
+
+* **deps:** override esbuild to patched 0.28.2 ([bf8bfe0](https://github.com/d0nj/llmgate/commit/bf8bfe0a76bda7c71bf81a1e2f40fdb660562ea9))
+* merge main into dev ([9a06313](https://github.com/d0nj/llmgate/commit/9a06313f642f980b798aad2ced52feff57b62c4a))
+* **release:** 1.6.0-dev.1 [skip ci] ([2477b5b](https://github.com/d0nj/llmgate/commit/2477b5bd28251782c747e944ecdcd27016342263))
+
+### Bug Fixes
+
+* **dashboard:** keep the auth redirect at page level ([dadac20](https://github.com/d0nj/llmgate/commit/dadac20321028cf709e443920523e2b2f3cee702))
+* **usage:** keep scroll position while paging request history ([98e5727](https://github.com/d0nj/llmgate/commit/98e57278002de749631066477e4ec1178ffdfddc))
+
 ## [1.6.0](https://github.com/d0nj/llmgate/compare/v1.5.0...v1.6.0) (2026-12-06)
 
 * **release:** 1.1.0 [skip ci] ([86a7069](https://github.com/d0nj/llmgate/commit/86a706932da664be74bd531dec3b0f5383a5f67a))
