@@ -376,3 +376,91 @@ export async function getUsageReport(
 ): Promise<UsageReport> {
   return createUsageReport(getDb(), period, new Date(), recent);
 }
+
+
+export type DayHealthStatus = "up" | "degraded" | "down" | "none";
+
+export type UsageHealthDay = {
+  key: string;
+  label: string;
+  requests: number;
+  failed: number;
+  status: DayHealthStatus;
+};
+
+export type UsageHealth = {
+  days: Array<UsageHealthDay>;
+  requests: number;
+  failed: number;
+  uptime: number;
+  current: DayHealthStatus;
+};
+
+export function dayHealthStatus(requests: number, failed: number): DayHealthStatus {
+  if (requests === 0) {return "none";}
+  if (failed === 0) {return "up";}
+  if (failed / requests >= 0.5) {return "down";}
+  return "degraded";
+}
+
+export function currentHealthStatus(days: Array<UsageHealthDay>): DayHealthStatus {
+  for (let index = days.length - 1; index >= 0; index -= 1) {
+    const day = days[index];
+
+    if (day.requests > 0) {return day.status;}
+  }
+
+  return "none";
+}
+
+export async function createUsageHealth(
+  db: Db,
+  dayCount: number,
+  now: Date = new Date(),
+): Promise<UsageHealth> {
+  const end = now.getTime();
+  const todayKey = usageDayKey(end);
+  const startKey = addDaysToDayKey(todayKey, -(dayCount - 1));
+  const dayKeys = dayKeysBetween(startKey, todayKey);
+  const where = and(gte(usageEvents.createdAt, localDayStart(startKey)), lte(usageEvents.createdAt, end));
+  const bucket = sql<string>`usage_day(${usageEvents.createdAt})`;
+
+  const rows = await db
+    .select({
+      bucket,
+      requests: count(),
+      failed: sql<number>`coalesce(sum(case when ${usageEvents.status} >= 400 then 1 else 0 end), 0)`,
+    })
+    .from(usageEvents)
+    .where(where)
+    .groupBy(bucket);
+
+  const byKey = new Map(rows.map((row) => [row.bucket, row]));
+  const days = dayKeys.map((key) => {
+    const row = byKey.get(key);
+    const requests = Number(row?.requests ?? 0);
+    const failed = Number(row?.failed ?? 0);
+
+    return {
+      key,
+      label: dayLabel(key),
+      requests,
+      failed,
+      status: dayHealthStatus(requests, failed),
+    };
+  });
+  const totalRequests = days.reduce((sum, day) => sum + day.requests, 0);
+  const totalFailed = days.reduce((sum, day) => sum + day.failed, 0);
+
+  return {
+    days,
+    requests: totalRequests,
+    failed: totalFailed,
+    uptime: totalRequests > 0 ? ((totalRequests - totalFailed) / totalRequests) * 100 : 0,
+    current: currentHealthStatus(days),
+  };
+}
+
+export async function getUsageHealth(dayCount: number): Promise<UsageHealth> {
+  return createUsageHealth(getDb(), dayCount, new Date());
+}
