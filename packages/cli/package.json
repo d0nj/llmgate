@@ -20,7 +20,7 @@
     "x64"
   ],
   "bin": {
-    "llmgate": "./bin/llmgate.mjs"
+    "llmgate": "bin/llmgate.mjs"
   },
   "files": [
     "bin"

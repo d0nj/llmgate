@@ -72,10 +72,11 @@ builds the Docker image without pushing it.
 
 ## Releases
 
-`.github/workflows/release.yml` runs semantic-release on `main` and `dev`.
-Commits must follow Conventional Commits: `feat` bumps minor, `fix`, `perf` and
-`revert` bump patch. Stable releases are cut from `main`; `dev` produces
-prereleases.
+`.github/workflows/release.yml` runs on pushes to `main` and `dev` and manual
+dispatches. It typechecks, lints, and runs the Vitest and Go suites before
+semantic-release. Commits must follow Conventional Commits: `feat` bumps minor,
+`fix`, `perf` and `revert` bump patch. Stable releases are cut from `main`;
+`dev` produces prereleases.
 
 A release updates `CHANGELOG.md` and the `packages/cli` package metadata,
 publishes the `llmgate` npm CLI, creates a GitHub release, pushes the Docker image to
