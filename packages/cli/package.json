@@ -1,6 +1,6 @@
 {
   "name": "llmgate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Run the llm:gate server and dashboard",
   "license": "MIT",
   "type": "module",
