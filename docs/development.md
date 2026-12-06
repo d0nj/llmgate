@@ -86,8 +86,10 @@ tagged `dev` and the version. The Docker image targets `linux/amd64`; the CLI
 downloads Linux x64 or Windows x64 bundles. macOS, arm64 and musl use the source
 build or Docker.
 
-Configure `NPM_TOKEN` as a repository secret with publish access to the `llmgate`
-package. If the npm name is taken, change `packages/cli/package.json` before
+Publishing uses npm trusted publishing from GitHub Actions. On npmjs.com, add a
+GitHub Actions trusted publisher for `llmgate` with owner `d0nj`, repository
+`llmgate`, workflow `release.yml`, and permission to publish. No `NPM_TOKEN` is
+required. If the npm name is taken, change `packages/cli/package.json` before
 releasing. If `main` is protected, allow the release token to push the version
 commit or use a PAT with `persist-credentials: false`.
 
