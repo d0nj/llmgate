@@ -1,4 +1,7 @@
-export const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? "dev";
+export const APP_VERSION =
+  process.env.NEXT_PUBLIC_APP_VERSION !== undefined && process.env.NEXT_PUBLIC_APP_VERSION.length > 0
+    ? process.env.NEXT_PUBLIC_APP_VERSION
+    : "dev";
 
 function parseVersionParts(version: string): Array<number> | null {
   const parts = version.split(".");
