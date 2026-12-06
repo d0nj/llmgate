@@ -1,3 +1,12 @@
+## [1.7.0-dev.2](https://github.com/d0nj/llmgate/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-06)
+
+* **ci:** stamp the release version into the image ([fe976e4](https://github.com/d0nj/llmgate/commit/fe976e4cbe416789a07525847913b5de2a6acbb4))
+* skip npm publish on dev releases ([80cb4e8](https://github.com/d0nj/llmgate/commit/80cb4e8835f82c588573832ec97de4876b641fa2))
+
+### Features
+
+* **dashboard:** add request health strip ([4ee0c43](https://github.com/d0nj/llmgate/commit/4ee0c43d25c27831dcbe87a71bcfc3454373502b))
+
 ## [1.7.0-dev.1](https://github.com/d0nj/llmgate/compare/v1.6.1-dev.1...v1.7.0-dev.1) (2026-12-06)
 
 ### Features
