@@ -76,7 +76,9 @@ workflow is the only place that builds the Docker image.
 dispatches. It typechecks, lints, and runs the Vitest and Go suites before
 semantic-release. Commits must follow Conventional Commits: `feat` bumps minor,
 `fix`, `perf` and `revert` bump patch. Stable releases are cut from `main`;
-`dev` produces prereleases.
+`dev` produces prereleases. `.github/workflows/open_pull_request.yml` opens a
+`dev` → `main` pull request when `dev` has commits; merge it to cut a stable
+release.
 
 A release updates `CHANGELOG.md` and the `packages/cli` package metadata,
 publishes the `llmgate` npm CLI, creates a GitHub release, pushes the Docker image to
