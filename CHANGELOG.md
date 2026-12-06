@@ -1,3 +1,16 @@
+## [1.6.0-dev.1](https://github.com/d0nj/llmgate/compare/v1.5.0...v1.6.0-dev.1) (2026-12-06)
+
+* **deps:** override esbuild to patched 0.28.2 ([bf8bfe0](https://github.com/d0nj/llmgate/commit/bf8bfe0a76bda7c71bf81a1e2f40fdb660562ea9))
+* **release:** 1.1.0-dev.1 [skip ci] ([ae0da9a](https://github.com/d0nj/llmgate/commit/ae0da9a2dd8437220eae1ae76983f9ce6384b64f))
+
+### Features
+
+* **usage:** paginate request history ([d58dd05](https://github.com/d0nj/llmgate/commit/d58dd054e748882d1d3e38560db73ade6f1495ee))
+
+### Bug Fixes
+
+* **providers:** copy fully qualified model ids ([e90138d](https://github.com/d0nj/llmgate/commit/e90138db2f55cb7de4193c173d1cbb92c50c5c57))
+
 ## [1.1.0-dev.1](https://github.com/d0nj/llmgate/compare/v1.0.2...v1.1.0-dev.1) (2026-12-06)
 
 * add dependabot [skip ci] ([f76bdd4](https://github.com/d0nj/llmgate/commit/f76bdd40019946cf11eee462a1d21c0c34bc4b81))
