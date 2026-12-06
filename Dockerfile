@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.26-bookworm AS go
+FROM golang:1.26-alpine AS go
 
-FROM node:26-bookworm AS build
+FROM node:26-alpine AS build
 COPY --from=go /usr/local/go /usr/local/go
 ENV PATH="/usr/local/go/bin:${PATH}" \
     CGO_ENABLED=0 \
@@ -10,18 +10,22 @@ ENV PATH="/usr/local/go/bin:${PATH}" \
 
 WORKDIR /app
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 make g++ \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache python3 make g++ libc6-compat
 
 COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
 RUN go mod download \
-    && npm run build
+    && npm run build \
+    && rm -rf .next/standalone/node_modules/@img \
+              .next/standalone/node_modules/sharp \
+              .next/standalone/node_modules/better-sqlite3/prebuilds/darwin-x64.node \
+              .next/standalone/node_modules/better-sqlite3/prebuilds/win32-x64.node \
+              .next/standalone/node_modules/better-sqlite3/prebuilds/linux-x64.node \
+              .next/standalone/node_modules/@next/swc-linux-x64-gnu
 
-FROM node:26-bookworm-slim AS runtime
+FROM node:26-alpine AS runtime
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=20127 \

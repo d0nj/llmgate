@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   compress: false,
+  images: {
+    unoptimized: true,
+  },
   serverExternalPackages: ["better-sqlite3"],
   experimental: {
     goRoutes: true,
