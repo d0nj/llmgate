@@ -70,7 +70,18 @@ export type UsageReport = {
   providers: Array<UsageBreakdown>;
   models: Array<UsageBreakdown>;
   recent: Array<UsageRecentRow>;
+  recentTotal: number;
+  recentPage: number;
+  recentPageSize: number;
 };
+
+export type UsageRecentOptions = {
+  page?: number;
+  pageSize?: number;
+};
+
+const DEFAULT_RECENT_PAGE_SIZE = 25;
+const MAX_RECENT_PAGE_SIZE = 200;
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -88,6 +99,14 @@ const DAY_PERIODS: Record<"7d" | "30d" | "60d", number> = {
   "30d": 30,
   "60d": 60,
 };
+
+function clampInteger(value: number | undefined, fallback: number, min: number, max: number): number {
+  if (value === undefined || !Number.isFinite(value)) {
+    return fallback;
+  }
+
+  return Math.min(Math.max(Math.trunc(value), min), max);
+}
 
 type Window = {
   start: number;
@@ -156,6 +175,7 @@ export async function createUsageReport(
   db: Db,
   period: UsagePeriod,
   now: Date = new Date(),
+  recentOptions: UsageRecentOptions = {},
 ): Promise<UsageReport> {
   const end = now.getTime();
   const window = await resolveWindow(db, period, now);
@@ -291,6 +311,17 @@ export async function createUsageReport(
     )
     .limit(6);
 
+  const pageSize = clampInteger(recentOptions.pageSize, DEFAULT_RECENT_PAGE_SIZE, 1, MAX_RECENT_PAGE_SIZE);
+
+  const [recentCount] = await db
+    .select({ value: count() })
+    .from(usageEvents)
+    .where(where);
+
+  const recentTotal = Number(recentCount?.value ?? 0);
+  const lastPage = Math.max(1, Math.ceil(recentTotal / pageSize));
+  const page = clampInteger(recentOptions.page, 1, 1, lastPage);
+
   const recentRows = await db
     .select({
       id: usageEvents.id,
@@ -309,7 +340,8 @@ export async function createUsageReport(
     .from(usageEvents)
     .where(where)
     .orderBy(desc(usageEvents.createdAt))
-    .limit(25);
+    .limit(pageSize)
+    .offset((page - 1) * pageSize);
 
   return {
     period,
@@ -332,9 +364,15 @@ export async function createUsageReport(
       cost: Number(row.cost),
     })),
     recent: recentRows,
+    recentTotal,
+    recentPage: page,
+    recentPageSize: pageSize,
   };
 }
 
-export async function getUsageReport(period: UsagePeriod): Promise<UsageReport> {
-  return createUsageReport(getDb(), period);
+export async function getUsageReport(
+  period: UsagePeriod,
+  recent?: UsageRecentOptions,
+): Promise<UsageReport> {
+  return createUsageReport(getDb(), period, new Date(), recent);
 }

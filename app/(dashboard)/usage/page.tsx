@@ -1,17 +1,27 @@
 import { Suspense } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import {
   Activity,
   ArrowDownToLine,
   ArrowUpFromLine,
+  ChevronLeft,
+  ChevronRight,
   Coins,
   Cpu,
   Database,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatNumber, formatTime, formatTokens, formatUsd } from "@/src/lib/format";
 import { requireSession } from "@/src/lib/session";
@@ -40,6 +50,54 @@ function isUsagePeriod(value: string | undefined): value is UsagePeriod {
 
 function parsePeriod(value: string | undefined): UsagePeriod {
   return isUsagePeriod(value) ? value : "7d";
+}
+
+const RECENT_PAGE_SIZE = 50;
+
+function parsePage(value: string | undefined): number {
+  const page = Number.parseInt(value ?? "", 10);
+
+  return Number.isFinite(page) && page > 0 ? page : 1;
+}
+
+function usageHref(period: UsagePeriod, page: number): string {
+  const params = new URLSearchParams();
+
+  if (period !== "7d") {
+    params.set("range", period);
+  }
+
+  if (page > 1) {
+    params.set("page", String(page));
+  }
+
+  const query = params.toString();
+
+  return query ? `/usage?${query}` : "/usage";
+}
+
+function PageLink({
+  href,
+  disabled,
+  children,
+}: {
+  href: string;
+  disabled: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-disabled={disabled || undefined}
+      tabIndex={disabled ? -1 : undefined}
+      className={cn(
+        buttonVariants({ variant: "ghost", size: "xs" }),
+        disabled && "pointer-events-none opacity-50",
+      )}
+    >
+      {children}
+    </Link>
+  );
 }
 
 function formatLatency(value: number): string {
@@ -77,13 +135,18 @@ function Metric({
   );
 }
 
-async function UsageData({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
+async function UsageData({
+  searchParams,
+}: {
+  searchParams: Promise<{ range?: string; page?: string }>;
+}) {
   await connection();
   await requireSession();
 
   const params = await searchParams;
   const period = parsePeriod(params.range);
-  const report = await getUsageReport(period);
+  const page = parsePage(params.page);
+  const report = await getUsageReport(period, { page, pageSize: RECENT_PAGE_SIZE });
 
   const {
     requests,
@@ -108,6 +171,12 @@ async function UsageData({ searchParams }: { searchParams: Promise<{ range?: str
     .filter((item) => item.value > 0);
 
   const recent = report.recent;
+  const recentTotal = report.recentTotal;
+  const recentPage = report.recentPage;
+  const recentPageSize = report.recentPageSize;
+  const pageCount = Math.max(1, Math.ceil(recentTotal / recentPageSize));
+  const firstRow = recentTotal === 0 ? 0 : (recentPage - 1) * recentPageSize + 1;
+  const lastRow = firstRow === 0 ? 0 : firstRow + recent.length - 1;
   const rangeLabel = report.label;
 
   return (
@@ -204,8 +273,8 @@ async function UsageData({ searchParams }: { searchParams: Promise<{ range?: str
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="flex items-center gap-2">
-            Recent requests
-            <Badge variant="outline">{recent.length}</Badge>
+            Request history
+            <Badge variant="outline">{formatNumber(recentTotal)}</Badge>
           </CardTitle>
           <CardDescription>Prompt and response text is never stored.</CardDescription>
         </CardHeader>
@@ -269,6 +338,28 @@ async function UsageData({ searchParams }: { searchParams: Promise<{ range?: str
             </Table>
           )}
         </CardContent>
+        {recentTotal > 0 ? (
+          <CardFooter className="justify-between gap-3">
+            <p className="text-xs text-muted-foreground tabular-nums">
+              {formatNumber(firstRow)}–{formatNumber(lastRow)} of {formatNumber(recentTotal)}
+            </p>
+            {pageCount > 1 ? (
+              <div className="flex items-center gap-1">
+                <PageLink href={usageHref(period, recentPage - 1)} disabled={recentPage <= 1}>
+                  <ChevronLeft />
+                  Newer
+                </PageLink>
+                <span className="px-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground tabular-nums">
+                  {formatNumber(recentPage)} / {formatNumber(pageCount)}
+                </span>
+                <PageLink href={usageHref(period, recentPage + 1)} disabled={recentPage >= pageCount}>
+                  Older
+                  <ChevronRight />
+                </PageLink>
+              </div>
+            ) : null}
+          </CardFooter>
+        ) : null}
       </Card>
     </div>
   );
