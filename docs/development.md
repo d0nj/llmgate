@@ -64,11 +64,11 @@ go test ./internal/catalog -run TestSync -v
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on pushes to `main`/`master`/`dev`, pull
-requests and manual dispatches. It typechecks, lints, runs the Vitest and Go suites, seeds a
-temporary demo database, produces and verifies standalone production builds on
-Linux and Windows, stages and verifies the CLI server bundle for each, and
-builds the Docker image without pushing it.
+`.github/workflows/ci.yml` runs on pull requests and manual dispatches. It
+typechecks, lints, runs the Vitest and Go suites, seeds a temporary demo
+database, produces and verifies standalone production builds on Linux and
+Windows, and stages and verifies the CLI server bundle for each. The release
+workflow is the only place that builds the Docker image.
 
 ## Releases
 
