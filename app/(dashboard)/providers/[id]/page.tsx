@@ -54,7 +54,7 @@ function ModelCard({
       <div className="min-w-0">
         <div className="flex min-w-0 items-center gap-1.5">
           <span className="truncate font-mono text-xs">{model.id}</span>
-          <CopyModelId id={model.id} />
+          <CopyModelId id={`${providerId}/${model.id}`} />
           {model.manualOverride ? (
             <Lock className="size-3 shrink-0 text-muted-foreground" aria-label="Manual values" />
           ) : null}

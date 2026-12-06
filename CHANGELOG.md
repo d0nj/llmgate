@@ -1,3 +1,17 @@
+## [1.1.0-dev.1](https://github.com/d0nj/llmgate/compare/v1.0.2...v1.1.0-dev.1) (2026-12-06)
+
+* add dependabot [skip ci] ([f76bdd4](https://github.com/d0nj/llmgate/commit/f76bdd40019946cf11eee462a1d21c0c34bc4b81))
+* open dev-to-main pull requests [skip ci] ([0dd7fd6](https://github.com/d0nj/llmgate/commit/0dd7fd68115de83cf30e78d3161b1aba99facd77))
+* validate Dockerfile changes [skip ci] ([10fffb5](https://github.com/d0nj/llmgate/commit/10fffb5cf916d750642f66aaed2f24b71a37793c))
+
+### Features
+
+* **usage:** paginate request history ([d58dd05](https://github.com/d0nj/llmgate/commit/d58dd054e748882d1d3e38560db73ade6f1495ee))
+
+### Bug Fixes
+
+* **providers:** copy fully qualified model ids ([e90138d](https://github.com/d0nj/llmgate/commit/e90138db2f55cb7de4193c173d1cbb92c50c5c57))
+
 ## [1.0.2](https://github.com/d0nj/llmgate/compare/v1.0.1...v1.0.2) (2026-12-06)
 
 * cache the CLI lockfile too [skip ci] ([d223a49](https://github.com/d0nj/llmgate/commit/d223a49e3d6b2254dd268178805ffc7059f71283))

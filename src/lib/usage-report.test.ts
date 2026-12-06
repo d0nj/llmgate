@@ -213,6 +213,37 @@ describe("createUsageReport", () => {
     });
   });
 
+  it("paginates recent rows and clamps the page", async () => {
+    const db = setup();
+    const now = new Date(2026, 10, 5, 12, 0, 0);
+
+    insert(
+      db,
+      ...Array.from({ length: 5 }, (_, index) =>
+        event({
+          createdAt: now.getTime() - index * 60 * 1000,
+          requestedModel: `model-${index}`,
+        }),
+      ),
+    );
+
+    const first = await createUsageReport(db, "7d", now, { page: 1, pageSize: 2 });
+
+    expect(first.recentTotal).toBe(5);
+    expect(first.recentPage).toBe(1);
+    expect(first.recentPageSize).toBe(2);
+    expect(first.recent.map((row) => row.requestedModel)).toEqual(["model-0", "model-1"]);
+
+    const last = await createUsageReport(db, "7d", now, { page: 3, pageSize: 2 });
+
+    expect(last.recent.map((row) => row.requestedModel)).toEqual(["model-4"]);
+
+    const clamped = await createUsageReport(db, "7d", now, { page: 99, pageSize: 2 });
+
+    expect(clamped.recentPage).toBe(3);
+    expect(clamped.recent.map((row) => row.requestedModel)).toEqual(["model-4"]);
+  });
+
   it("starts all-time at the earliest usage day", async () => {
     const db = setup();
     const now = new Date(2026, 10, 5, 12, 0, 0);
