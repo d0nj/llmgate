@@ -88,6 +88,7 @@ function PageLink({
   return (
     <Link
       href={href}
+      scroll={false}
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : undefined}
       className={cn(
