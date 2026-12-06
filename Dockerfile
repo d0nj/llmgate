@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.26-alpine AS go
+FROM golang:1.27-alpine AS go
 
 FROM node:26-alpine AS build
 COPY --from=go /usr/local/go /usr/local/go
