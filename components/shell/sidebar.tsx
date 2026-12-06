@@ -7,7 +7,15 @@ import { BrandMark } from "@/components/shell/brand-mark";
 import { BrandWordmark } from "@/components/shell/brand-wordmark";
 import { navItems, systemItems } from "@/components/shell/nav";
 
-export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+export function SidebarContent({
+  onNavigate,
+  version,
+  latestVersion,
+}: {
+  onNavigate?: () => void;
+  version: string;
+  latestVersion?: string;
+}) {
   const pathname = usePathname();
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -71,21 +79,28 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="mt-4 border-t border-sidebar-border px-2 pt-4">
-        <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-foreground">
-          <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-          <span>lab-01</span>
-          <span className="ml-auto text-[9px] font-medium text-success">healthy</span>
-        </div>
-        <p className="mt-1.5 font-mono text-[9.5px] text-muted-foreground">v0.1.0</p>
+        <p className="flex flex-wrap items-center gap-1.5 font-mono text-[9.5px] text-muted-foreground">
+          <span>v{version}</span>
+          {latestVersion ? (
+            <a
+              href={`https://github.com/d0nj/llmgate/releases/tag/v${latestVersion}`}
+              target="_blank"
+              rel="noreferrer"
+              className="text-warning underline decoration-warning/40 underline-offset-2 hover:decoration-warning"
+            >
+              v{latestVersion} available
+            </a>
+          ) : null}
+        </p>
       </div>
     </div>
   );
 }
 
-export function Sidebar() {
+export function Sidebar({ version, latestVersion }: { version: string; latestVersion?: string }) {
   return (
     <aside className="flex w-60 flex-col border-r border-sidebar-border bg-sidebar">
-      <SidebarContent />
+      <SidebarContent version={version} latestVersion={latestVersion} />
     </aside>
   );
 }

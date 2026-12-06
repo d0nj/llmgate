@@ -18,7 +18,15 @@ import { pageMeta } from "@/components/shell/nav";
 import { SidebarContent } from "@/components/shell/sidebar";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 
-export function Header({ origin }: { origin?: string }) {
+export function Header({
+  origin,
+  version,
+  latestVersion,
+}: {
+  origin?: string;
+  version: string;
+  latestVersion?: string;
+}) {
   const pathname = usePathname();
   const meta = pageMeta(pathname);
   const [open, setOpen] = useState(false);
@@ -37,7 +45,7 @@ export function Header({ origin }: { origin?: string }) {
           <DrawerTitle className="sr-only">Navigation</DrawerTitle>
           <DrawerDescription className="sr-only">llm:gate navigation</DrawerDescription>
           <div className="flex h-full flex-col bg-sidebar">
-            <SidebarContent onNavigate={() => setOpen(false)} />
+            <SidebarContent onNavigate={() => setOpen(false)} version={version} latestVersion={latestVersion} />
           </div>
         </DrawerContent>
       </Drawer>
