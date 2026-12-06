@@ -68,7 +68,9 @@ go test ./internal/catalog -run TestSync -v
 typechecks, lints, runs the Vitest and Go suites, seeds a temporary demo
 database, produces and verifies standalone production builds on Linux and
 Windows, and stages and verifies the CLI server bundle for each. The release
-workflow is the only place that builds the Docker image.
+workflow is the only place that builds the Docker image. `.github/dependabot.yml`
+checks npm (root and `packages/cli`), Go modules, GitHub Actions and Docker base
+images monthly.
 
 ## Releases
 

@@ -1,0 +1,36 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    labels: []
+    directory: /
+    target-branch: main
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: npm
+    labels: []
+    directory: /
+    target-branch: main
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: npm
+    labels: []
+    directory: /packages/cli
+    target-branch: main
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: gomod
+    labels: []
+    directory: /
+    target-branch: main
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: docker
+    labels: []
+    directory: /
+    target-branch: main
+    schedule:
+      interval: monthly
