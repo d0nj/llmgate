@@ -1,3 +1,12 @@
+## [1.0.2](https://github.com/d0nj/llmgate/compare/v1.0.1...v1.0.2) (2026-12-06)
+
+* cache the CLI lockfile too [skip ci] ([d223a49](https://github.com/d0nj/llmgate/commit/d223a49e3d6b2254dd268178805ffc7059f71283))
+* drop redundant Docker build [skip ci] ([d93b589](https://github.com/d0nj/llmgate/commit/d93b589e9896183d7630cb1b524dd1665fe0e1e2))
+
+### Performance
+
+* shrink Docker image [skip ci] ([ea2f679](https://github.com/d0nj/llmgate/commit/ea2f6798a7872ae579ab0941ee2463a6c5ff1307))
+
 ## [1.0.1](https://github.com/d0nj/llmgate/compare/v1.0.0...v1.0.1) (2026-12-06)
 
 * use npm trusted publishing [skip ci] ([c421a87](https://github.com/d0nj/llmgate/commit/c421a87bf38e6c658669df34f611f224b1b87ff2))
