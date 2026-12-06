@@ -3,7 +3,6 @@ import { connection } from "next/server";
 import { Header } from "@/components/shell/header";
 import { Sidebar } from "@/components/shell/sidebar";
 import { dashboardOrigin } from "@/src/lib/dashboard-url";
-import { requireSession } from "@/src/lib/session";
 
 function ShellSkeleton() {
   return (
@@ -19,9 +18,8 @@ function ShellSkeleton() {
   );
 }
 
-async function AuthenticatedShell({ children }: { children: React.ReactNode }) {
+async function DashboardShell({ children }: { children: React.ReactNode }) {
   await connection();
-  await requireSession();
   const origin = await dashboardOrigin();
 
   return (
@@ -46,7 +44,7 @@ async function AuthenticatedShell({ children }: { children: React.ReactNode }) {
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={<ShellSkeleton />}>
-      <AuthenticatedShell>{children}</AuthenticatedShell>
+      <DashboardShell>{children}</DashboardShell>
     </Suspense>
   );
 }
