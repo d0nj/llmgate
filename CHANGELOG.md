@@ -1,3 +1,9 @@
+## [1.7.0-dev.1](https://github.com/d0nj/llmgate/compare/v1.6.1-dev.1...v1.7.0-dev.1) (2026-12-06)
+
+### Features
+
+* **dashboard:** show release version and upgrade notice ([ce208cc](https://github.com/d0nj/llmgate/commit/ce208ccf2dd727918062df2b9a8a9b892c3332d8))
+
 ## [1.6.1-dev.1](https://github.com/d0nj/llmgate/compare/v1.6.0...v1.6.1-dev.1) (2026-12-06)
 
 * **deps:** override esbuild to patched 0.28.2 ([bf8bfe0](https://github.com/d0nj/llmgate/commit/bf8bfe0a76bda7c71bf81a1e2f40fdb660562ea9))
