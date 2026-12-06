@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-labelledby="banner-title banner-desc" text-rendering="geometricPrecision">
+  <title id="banner-title">llm:gate — One endpoint. Every model.</title>
+  <desc id="banner-desc">Self-hosted AI gateway for OpenAI, Anthropic and Responses APIs, with routing, fallbacks, scoped keys and usage accounting.</desc>
+  <defs>
+    <radialGradient id="gate-glow" gradientUnits="userSpaceOnUse" cx="982" cy="150" r="250">
+      <stop offset="0" stop-color="#60A5FA" stop-opacity="0.09"/>
+      <stop offset="0.55" stop-color="#60A5FA" stop-opacity="0.035"/>
+      <stop offset="1" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="300" fill="#0B0D10"/>
+  <rect width="1280" height="300" fill="url(#gate-glow)"/>
+  <rect x="0.5" y="0.5" width="1279" height="299" fill="none" stroke="#1E242C"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M950 140V62Q950 48 964 48H1000Q1014 48 1014 62V140" stroke="#F3F4F6" stroke-opacity="0.24" stroke-width="1.6"/>
+    <path d="M1014 160V238Q1014 252 1000 252H964Q950 252 950 238V160" stroke="#F3F4F6" stroke-opacity="0.24" stroke-width="1.6"/>
+    <path d="M954 150H1010" stroke="#60A5FA" stroke-opacity="0.40" stroke-width="1"/>
+
+    <g stroke="#F3F4F6" stroke-width="1.25">
+      <path d="M724.5 70H838C900 70 924 144 982 144" stroke-opacity="0.21"/>
+      <path d="M724.5 88H838C900 88 924 145.3 982 145.3" stroke-opacity="0.28"/>
+      <path d="M724.5 106H838C900 106 924 146.7 982 146.7" stroke-opacity="0.24"/>
+      <path d="M724.5 123H838C900 123 924 148 982 148" stroke-opacity="0.32"/>
+      <path d="M724.5 141H838C900 141 924 149.3 982 149.3" stroke-opacity="0.26"/>
+      <path d="M724.5 159H838C900 159 924 150.7 982 150.7" stroke-opacity="0.26"/>
+      <path d="M724.5 177H838C900 177 924 152 982 152" stroke-opacity="0.32"/>
+      <path d="M724.5 194H838C900 194 924 153.3 982 153.3" stroke-opacity="0.24"/>
+      <path d="M724.5 212H838C900 212 924 154.7 982 154.7" stroke-opacity="0.28"/>
+      <path d="M724.5 230H838C900 230 924 156 982 156" stroke-opacity="0.21"/>
+    </g>
+
+    <g fill="#F3F4F6" fill-opacity="0.36" stroke="none">
+      <circle cx="720" cy="70" r="2.6"/>
+      <circle cx="720" cy="88" r="2.6"/>
+      <circle cx="720" cy="106" r="2.6"/>
+      <circle cx="720" cy="123" r="2.6"/>
+      <circle cx="720" cy="141" r="2.6"/>
+      <circle cx="720" cy="159" r="2.6"/>
+      <circle cx="720" cy="177" r="2.6"/>
+      <circle cx="720" cy="194" r="2.6"/>
+      <circle cx="720" cy="212" r="2.6"/>
+      <circle cx="720" cy="230" r="2.6"/>
+    </g>
+
+    <path d="M982 150H1020Q1032 150 1032 138V114Q1032 102 1044 102H1204.5" stroke="#F3F4F6" stroke-opacity="0.44" stroke-width="1.6"/>
+    <path d="M982 150H1020Q1032 150 1032 162V186Q1032 198 1044 198H1204.5" stroke="#F3F4F6" stroke-opacity="0.44" stroke-width="1.6"/>
+    <path d="M982 150H1204.5" stroke="#60A5FA" stroke-opacity="0.85" stroke-width="2"/>
+
+    <rect x="1204.5" y="98.5" width="7" height="7" rx="1.5" fill="none" stroke="#F3F4F6" stroke-opacity="0.44" stroke-width="1.2"/>
+    <rect x="1204.5" y="194.5" width="7" height="7" rx="1.5" fill="none" stroke="#F3F4F6" stroke-opacity="0.44" stroke-width="1.2"/>
+    <rect x="1204.5" y="146.5" width="7" height="7" rx="1.5" fill="#60A5FA" stroke="none"/>
+  </g>
+
+  <g>
+    <g transform="translate(72 48) scale(1.625)" fill="#F3F4F6">
+      <path d="M8 12H16V44H28V52H8Z"/>
+      <rect x="20" y="12" width="8" height="28" fill="#60A5FA"/>
+      <path d="M56 12H32V52H56V28H44V36H48V44H40V20H56Z"/>
+    </g>
+    <text x="204" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="66" letter-spacing="-1.3" fill="#F3F4F6"><tspan font-weight="700">llm</tspan><tspan font-weight="700" fill="#60A5FA">:</tspan><tspan font-weight="500">gate</tspan></text>
+  </g>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif">
+    <text x="72" y="204" font-size="33" font-weight="600" letter-spacing="-0.65" fill="#F3F4F6">One endpoint. Every model.</text>
+    <text x="72" y="238" font-size="20" letter-spacing="-0.15" fill="#9CA3AF">
+      <tspan x="72" y="238">Routing, fallbacks, scoped keys and usage accounting</tspan>
+      <tspan x="72" y="266">for OpenAI, Anthropic and Responses APIs.</tspan>
+    </text>
+  </g>
+</svg>

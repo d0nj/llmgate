@@ -1,0 +1,41 @@
+{
+  "name": "llmgate",
+  "version": "0.0.0",
+  "description": "Run the llm:gate server and dashboard",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d0nj/llmgate.git"
+  },
+  "homepage": "https://github.com/d0nj/llmgate#readme",
+  "bugs": {
+    "url": "https://github.com/d0nj/llmgate/issues"
+  },
+  "os": [
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "bin": {
+    "llmgate": "./bin/llmgate.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "tar": "^8.1.3"
+  },
+  "keywords": [
+    "llm",
+    "gateway",
+    "openai",
+    "anthropic",
+    "self-hosted"
+  ]
+}

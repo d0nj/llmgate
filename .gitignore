@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*.local
+next-env.d.ts
+data/
+*.exe
+*.log
+*.tgz
+
+.slim/deepwork/
+dist/
+tsconfig.tsbuildinfo

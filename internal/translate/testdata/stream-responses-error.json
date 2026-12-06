@@ -1,0 +1,17 @@
+[
+  {
+    "choices": [
+      {
+        "delta": {
+          "content": "[Error] model_not_found"
+        },
+        "finish_reason": "stop",
+        "index": 0
+      }
+    ],
+    "created": 0,
+    "id": "chatcmpl-<TS>",
+    "model": "unknown",
+    "object": "chat.completion.chunk"
+  }
+]
