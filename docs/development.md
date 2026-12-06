@@ -67,8 +67,10 @@ go test ./internal/catalog -run TestSync -v
 `.github/workflows/ci.yml` runs on pull requests and manual dispatches. It
 typechecks, lints, runs the Vitest and Go suites, seeds a temporary demo
 database, produces and verifies standalone production builds on Linux and
-Windows, and stages and verifies the CLI server bundle for each. The release
-workflow is the only place that builds the Docker image. `.github/dependabot.yml`
+Windows, and stages and verifies the CLI server bundle for each.
+`.github/workflows/docker.yml` builds and smoke-tests the image when the
+Dockerfile changes; the release workflow is the only place that pushes it.
+`.github/dependabot.yml`
 checks npm (root and `packages/cli`), Go modules, GitHub Actions and Docker base
 images monthly.
 
