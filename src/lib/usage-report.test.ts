@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { createDb } from "@/src/db";
 import type { Db } from "@/src/db";
 import { usageEvents } from "@/src/db/schema";
-import { createUsageReport } from "@/src/lib/usage-report";
+import { createUsageHealth, createUsageReport, dayHealthStatus } from "@/src/lib/usage-report";
 import { usageDayKey } from "@/src/lib/usage-time";
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -287,5 +287,70 @@ describe("createUsageReport", () => {
     expect(report.points).toHaveLength(16);
     expect(report.points.at(-1)?.key).toBe("15");
     expect(new Set(report.points.map((point) => point.key)).size).toBe(16);
+  });
+});
+
+
+describe("createUsageHealth", () => {
+  it("fills every day and counts failures per day", async () => {
+    const db = setup();
+    const now = new Date(2026, 10, 5, 12, 0, 0);
+    insert(
+      db,
+      event({ createdAt: new Date(2026, 10, 5, 9, 0, 0).getTime() }),
+      event({ createdAt: new Date(2026, 10, 5, 10, 0, 0).getTime(), status: 500 }),
+      event({ createdAt: new Date(2026, 10, 5, 11, 0, 0).getTime() }),
+      event({ createdAt: new Date(2026, 10, 4, 9, 0, 0).getTime() }),
+      event({ createdAt: new Date(2026, 9, 5, 9, 0, 0).getTime(), status: 429 }),
+    );
+
+    const health = await createUsageHealth(db, 30, now);
+
+    expect(health.days).toHaveLength(30);
+    expect(health.days[0].key).toBe("2026-10-07");
+    expect(health.days.at(-1)?.key).toBe("2026-11-05");
+    expect(health.days.at(-1)?.requests).toBe(3);
+    expect(health.days.at(-1)?.failed).toBe(1);
+    expect(health.days.at(-1)?.status).toBe("degraded");
+    expect(health.days.find((day) => day.key === "2026-11-04")?.status).toBe("up");
+    expect(health.requests).toBe(4);
+    expect(health.failed).toBe(1);
+    expect(health.uptime).toBeCloseTo(75);
+    expect(health.current).toBe("degraded");
+  });
+
+  it("classifies day health thresholds", () => {
+    expect(dayHealthStatus(0, 0)).toBe("none");
+    expect(dayHealthStatus(10, 0)).toBe("up");
+    expect(dayHealthStatus(10, 4)).toBe("degraded");
+    expect(dayHealthStatus(10, 5)).toBe("down");
+    expect(dayHealthStatus(1, 1)).toBe("down");
+  });
+
+  it("reports no traffic for an empty window", async () => {
+    const db = setup();
+    const now = new Date(2026, 10, 5, 12, 0, 0);
+
+    const health = await createUsageHealth(db, 60, now);
+
+    expect(health.days).toHaveLength(60);
+    expect(health.requests).toBe(0);
+    expect(health.uptime).toBe(0);
+    expect(health.current).toBe("none");
+    expect(health.days.every((day) => day.status === "none")).toBe(true);
+  });
+
+  it("falls back to the most recent day with traffic", async () => {
+    const db = setup();
+    const now = new Date(2026, 10, 5, 12, 0, 0);
+    insert(
+      db,
+      event({ createdAt: new Date(2026, 10, 4, 9, 0, 0).getTime(), status: 503 }),
+    );
+
+    const health = await createUsageHealth(db, 7, now);
+
+    expect(health.current).toBe("down");
+    expect(health.days.at(-1)?.status).toBe("none");
   });
 });

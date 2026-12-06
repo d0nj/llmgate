@@ -1,3 +1,29 @@
+## [1.7.0-dev.2](https://github.com/d0nj/llmgate/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2026-12-06)
+
+* **ci:** stamp the release version into the image ([fe976e4](https://github.com/d0nj/llmgate/commit/fe976e4cbe416789a07525847913b5de2a6acbb4))
+* skip npm publish on dev releases ([80cb4e8](https://github.com/d0nj/llmgate/commit/80cb4e8835f82c588573832ec97de4876b641fa2))
+
+### Features
+
+* **dashboard:** add request health strip ([4ee0c43](https://github.com/d0nj/llmgate/commit/4ee0c43d25c27831dcbe87a71bcfc3454373502b))
+
+## [1.7.0-dev.1](https://github.com/d0nj/llmgate/compare/v1.6.1-dev.1...v1.7.0-dev.1) (2026-12-06)
+
+### Features
+
+* **dashboard:** show release version and upgrade notice ([ce208cc](https://github.com/d0nj/llmgate/commit/ce208ccf2dd727918062df2b9a8a9b892c3332d8))
+
+## [1.6.1-dev.1](https://github.com/d0nj/llmgate/compare/v1.6.0...v1.6.1-dev.1) (2026-12-06)
+
+* **deps:** override esbuild to patched 0.28.2 ([bf8bfe0](https://github.com/d0nj/llmgate/commit/bf8bfe0a76bda7c71bf81a1e2f40fdb660562ea9))
+* merge main into dev ([9a06313](https://github.com/d0nj/llmgate/commit/9a06313f642f980b798aad2ced52feff57b62c4a))
+* **release:** 1.6.0-dev.1 [skip ci] ([2477b5b](https://github.com/d0nj/llmgate/commit/2477b5bd28251782c747e944ecdcd27016342263))
+
+### Bug Fixes
+
+* **dashboard:** keep the auth redirect at page level ([dadac20](https://github.com/d0nj/llmgate/commit/dadac20321028cf709e443920523e2b2f3cee702))
+* **usage:** keep scroll position while paging request history ([98e5727](https://github.com/d0nj/llmgate/commit/98e57278002de749631066477e4ec1178ffdfddc))
+
 ## [1.6.0](https://github.com/d0nj/llmgate/compare/v1.5.0...v1.6.0) (2026-12-06)
 
 * **release:** 1.1.0 [skip ci] ([86a7069](https://github.com/d0nj/llmgate/commit/86a706932da664be74bd531dec3b0f5383a5f67a))

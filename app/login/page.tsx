@@ -1,12 +1,18 @@
 import { BrandMark } from "@/components/shell/brand-mark";
 import { BrandWordmark } from "@/components/shell/brand-wordmark";
+import { APP_VERSION, isVersionBehind } from "@/src/lib/app-version";
+import { getLatestReleaseVersion } from "@/src/lib/latest-release";
 import { LoginForm } from "./login-form";
 
 export const metadata = {
   title: "Sign in",
 };
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const latestVersion = await getLatestReleaseVersion();
+  const upgradeVersion =
+    latestVersion !== null && isVersionBehind(APP_VERSION, latestVersion) ? latestVersion : null;
+
   return (
     <div className="flex min-h-dvh flex-col bg-background p-4 sm:p-6">
       <div className="flex flex-1 items-center justify-center py-10">
@@ -36,7 +42,19 @@ export default function LoginPage() {
       </div>
 
       <footer className="mx-auto flex w-full max-w-[380px] items-center justify-between font-mono text-[10px] text-muted-foreground">
-        <span>v0.1.0</span>
+        <span className="flex items-center gap-1.5">
+          <span>v{APP_VERSION}</span>
+          {upgradeVersion ? (
+            <a
+              href={`https://github.com/d0nj/llmgate/releases/tag/v${upgradeVersion}`}
+              target="_blank"
+              rel="noreferrer"
+              className="text-warning underline decoration-warning/40 underline-offset-2 hover:decoration-warning"
+            >
+              v{upgradeVersion} available
+            </a>
+          ) : null}
+        </span>
         <span>local</span>
       </footer>
     </div>

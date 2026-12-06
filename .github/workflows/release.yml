@@ -21,8 +21,14 @@ env:
   CGO_ENABLED: "0"
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      build-windows: false
+
   release:
     name: Semantic release
+    needs: ci
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -41,31 +47,6 @@ jobs:
           node-version: 26
           cache: npm
 
-      - name: Setup Go
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: true
-
-      - name: Install dependencies
-        run: |
-          npm ci
-          go mod download
-
-      - name: Typecheck
-        run: npx tsc --noEmit
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Unit tests
-        run: npm test
-
-      - name: Go tests
-        run: |
-          go vet ./...
-          go test ./...
-
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
@@ -79,6 +60,7 @@ jobs:
           extra_plugins: |
             @semantic-release/changelog@7
             @semantic-release/git@11
+            @semantic-release/npm@13
             conventional-changelog-conventionalcommits@10
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -119,15 +101,13 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
+          build-args: |
+            APP_VERSION=${{ steps.release.outputs.new_release_version }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           provenance: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
-      - name: Verify build
-        if: steps.release.outputs.new_release_published != 'true'
-        run: npm run build
 
   bundles:
     name: Server bundle (${{ matrix.platform }}-${{ matrix.arch }})
@@ -152,6 +132,7 @@ jobs:
       TAG: ${{ needs.release.outputs.tag }}
       PLATFORM: ${{ matrix.platform }}
       ARCH: ${{ matrix.arch }}
+      NEXT_PUBLIC_APP_VERSION: ${{ needs.release.outputs.version }}
     steps:
       - name: Checkout release tag
         uses: actions/checkout@v7

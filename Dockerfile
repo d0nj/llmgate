@@ -8,6 +8,9 @@ ENV PATH="/usr/local/go/bin:${PATH}" \
     CGO_ENABLED=0 \
     NEXT_TELEMETRY_DISABLED=1
 
+ARG APP_VERSION=""
+ENV NEXT_PUBLIC_APP_VERSION=${APP_VERSION}
+
 WORKDIR /app
 
 RUN apk add --no-cache python3 make g++ libc6-compat

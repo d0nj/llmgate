@@ -2,14 +2,22 @@ name: CI
 
 on:
   pull_request:
+    paths-ignore:
+      - "**/*.md"
+      - docs/**
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      build-windows:
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CGO_ENABLED: "0"
@@ -17,6 +25,7 @@ env:
 jobs:
   checks:
     name: Lint, typecheck and tests
+    if: ${{ github.event_name != 'pull_request' || github.head_ref != 'dev' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -66,12 +75,13 @@ jobs:
 
   build:
     name: Build (${{ matrix.os }})
+    needs: checks
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: ${{ (github.event_name == 'pull_request' || inputs.build-windows) && fromJSON('["ubuntu-latest", "windows-latest"]') || fromJSON('["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v7
 

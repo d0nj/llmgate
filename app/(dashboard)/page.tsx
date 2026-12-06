@@ -13,7 +13,8 @@ import { clientKeys, combos, providers } from "@/src/db/schema";
 import { dashboardOrigin } from "@/src/lib/dashboard-url";
 import { formatNumber, formatTime, formatTokens, formatUsd } from "@/src/lib/format";
 import { requireSession } from "@/src/lib/session";
-import { getUsageReport } from "@/src/lib/usage-report";
+import { getUsageHealth, getUsageReport } from "@/src/lib/usage-report";
+import { HealthStrip } from "./health-strip";
 
 export const metadata = {
   title: "Overview",
@@ -51,6 +52,7 @@ async function OverviewData() {
 
   const db = getDb();
   const report = await getUsageReport("7d");
+  const health = await getUsageHealth(60);
   const providerCount = await db.select({ value: count() }).from(providers);
 
   const keyCount = await db
@@ -87,6 +89,8 @@ async function OverviewData() {
           icon={Wallet}
         />
       </div>
+
+      <HealthStrip health={health} />
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
@@ -222,6 +226,11 @@ function OverviewSkeleton() {
           </Card>
         ))}
       </div>
+      <Card>
+        <CardContent className="py-6">
+          <div className="h-16 animate-pulse rounded-lg bg-secondary/60" />
+        </CardContent>
+      </Card>
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardContent className="py-10">
